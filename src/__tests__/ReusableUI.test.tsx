@@ -5,6 +5,7 @@ import { Plus } from 'lucide-react';
 import Button from '../components/Common/Button';
 import Input from '../components/Common/Input';
 import DataTable, { DataTableColumn } from '../components/Common/DataTable';
+import SettingsView from '../components/Views/SettingsView';
 
 interface SampleRow {
   id: number;
@@ -163,6 +164,23 @@ describe('Reusable UI Components (Button, Input, DataTable)', () => {
       const table = screen.getByRole('table', { name: /team members list/i });
       expect(table).toHaveAttribute('aria-busy', 'true');
       expect(screen.getByText('Loading row...')).toBeInTheDocument();
+    });
+  });
+
+  describe('SettingsView Component Tree', () => {
+    it('renders component hierarchy nodes and toggles tree visibility accessibly', async () => {
+      const user = userEvent.setup();
+      render(<SettingsView />);
+
+      expect(screen.getByText('App (src/App.tsx)')).toBeInTheDocument();
+      expect(screen.getByText('useTasks (src/hooks/useTasks.ts)')).toBeInTheDocument();
+
+      const toggleBtn = screen.getByRole('button', { name: /hide tree/i });
+      expect(toggleBtn).toHaveAttribute('aria-expanded', 'true');
+
+      await user.click(toggleBtn);
+      expect(screen.queryByText('App (src/App.tsx)')).not.toBeInTheDocument();
+      expect(screen.getByRole('button', { name: /show tree/i })).toHaveAttribute('aria-expanded', 'false');
     });
   });
 });

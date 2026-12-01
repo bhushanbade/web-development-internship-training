@@ -304,6 +304,89 @@
   margin-top: 0.1rem;
 }
 
+/* Interactive Component Tree (Settings View) */
+.arch-header-title {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.arch-header-icon {
+  color: #2563eb;
+  flex-shrink: 0;
+}
+
+.arch-tree-container {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  background-color: #f8fafc;
+}
+
+.arch-node {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+  box-shadow: var(--shadow-xs);
+}
+
+.arch-node--root {
+  border-color: #bfdbfe;
+  background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%);
+}
+
+.arch-node__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.arch-node__name {
+  font-size: 0.875rem;
+  color: #0f172a;
+}
+
+.arch-node__role {
+  font-size: 0.8rem;
+  color: #334155;
+  margin-top: 0.25rem;
+}
+
+.arch-node__meta {
+  font-size: 0.75rem;
+  color: #64748b;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  margin-top: 0.3rem;
+}
+
+.arch-children {
+  list-style: none;
+  margin: 0 0 0 1.25rem;
+  padding-left: 1rem;
+  border-left: 2px solid #cbd5e1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.arch-child-item {
+  position: relative;
+}
+
+.arch-child-item::before {
+  content: '';
+  position: absolute;
+  left: -1rem;
+  top: 1.15rem;
+  width: 0.85rem;
+  height: 2px;
+  background-color: #cbd5e1;
+}
+
 @media (max-width: 768px) {
   .app-content {
     padding: 1rem 1rem 2rem;
