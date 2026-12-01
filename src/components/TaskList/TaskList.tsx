@@ -1,15 +1,14 @@
 import React from 'react';
-import { 
-  CheckCircle2, 
-  Trash2, 
-  Calendar, 
-  Tag, 
-  User, 
-  Search, 
-  Filter, 
-  RotateCcw, 
-  Bug, 
-  Clock 
+import {
+  CheckCircle2,
+  Trash2,
+  Calendar,
+  Tag,
+  User,
+  Search,
+  Filter,
+  Clock,
+  AlertTriangle
 } from 'lucide-react';
 import Badge from '../Common/Badge';
 import Button from '../Common/Button';
@@ -44,9 +43,26 @@ export interface TaskListProps {
   onToggleSlowNetwork: (slow: boolean) => void;
 }
 
+const getPriorityVariant = (priority?: string): BadgeVariant => {
+  switch (priority?.toLowerCase()) {
+    case 'high': return 'danger';
+    case 'medium': return 'warning';
+    case 'low': return 'info';
+    default: return 'neutral';
+  }
+};
+
+const getStatusVariant = (status?: string): BadgeVariant => {
+  switch (status?.toLowerCase()) {
+    case 'completed': return 'success';
+    case 'in progress': return 'info';
+    case 'pending': return 'warning';
+    default: return 'neutral';
+  }
+};
+
 /**
- * TaskList Component — Composed with Reusable Input, Button, and DataTable (Day 4).
- * Includes accessible semantic controls, screen-reader labels, and live status regions.
+ * Searchable and filterable task table built from reusable Input, Button, Badge, and DataTable.
  */
 export default function TaskList({
   tasks = [],
@@ -70,24 +86,6 @@ export default function TaskList({
   slowNetwork = false,
   onToggleSlowNetwork
 }: TaskListProps): React.JSX.Element {
-  const getPriorityVariant = (priority?: string): BadgeVariant => {
-    switch (priority?.toLowerCase()) {
-      case 'high': return 'danger';
-      case 'medium': return 'warning';
-      case 'low': return 'info';
-      default: return 'neutral';
-    }
-  };
-
-  const getStatusVariant = (status?: string): BadgeVariant => {
-    switch (status?.toLowerCase()) {
-      case 'completed': return 'success';
-      case 'in progress': return 'info';
-      case 'pending': return 'warning';
-      default: return 'neutral';
-    }
-  };
-
   const hasActiveFilters = Boolean(
     searchQuery || statusFilter !== 'all' || priorityFilter !== 'all' || categoryFilter !== 'all'
   );
@@ -95,11 +93,11 @@ export default function TaskList({
   const columns: DataTableColumn<Task>[] = [
     {
       key: 'status',
-      header: 'Status',
+      header: 'Done',
       align: 'center',
       headerClassName: 'task-list__th--status',
       render: (task) => {
-        const isCompleted = task.status?.toLowerCase() === 'completed';
+        const isCompleted = task.status === 'Completed';
         const nextStatus: TaskStatus = isCompleted ? 'In Progress' : 'Completed';
         return (
           <button
@@ -117,10 +115,10 @@ export default function TaskList({
     },
     {
       key: 'details',
-      header: 'Task Details',
+      header: 'Task',
       headerClassName: 'task-list__th--title',
       render: (task) => {
-        const isCompleted = task.status?.toLowerCase() === 'completed';
+        const isCompleted = task.status === 'Completed';
         return (
           <>
             <div className="task-list__title-group">
@@ -150,7 +148,7 @@ export default function TaskList({
     },
     {
       key: 'assignee',
-      header: 'Assignee',
+      header: 'Owner',
       render: (task) => (
         <span className="task-list__meta-item">
           <User size={13} className="task-list__meta-icon" aria-hidden="true" />
@@ -179,7 +177,7 @@ export default function TaskList({
     },
     {
       key: 'actions',
-      header: 'Actions',
+      header: 'Remove',
       align: 'center',
       headerClassName: 'task-list__th--actions',
       render: (task) => (
@@ -198,44 +196,13 @@ export default function TaskList({
 
   return (
     <div className="task-view-container">
-      {/* 1. Mentor Testing Toolbar */}
-      <section className="mentor-toolbar" aria-label="Mentor Testing Controls">
-        <div className="mentor-toolbar__label">
-          <Bug size={14} className="mentor-toolbar__icon" aria-hidden="true" />
-          <span>Mentor Testing Controls (Async & Accessibility Verification):</span>
-        </div>
-        <div className="mentor-toolbar__toggles">
-          <label className="mentor-toggle">
-            <input
-              type="checkbox"
-              checked={slowNetwork}
-              onChange={(e: React.ChangeEvent<HTMLInputElement>) => onToggleSlowNetwork(e.target.checked)}
-            />
-            <span className="mentor-toggle__text">
-              <Clock size={13} aria-hidden="true" /> Slow Network (1.5s delay)
-            </span>
-          </label>
-
-          <label className="mentor-toggle mentor-toggle--danger">
-            <input
-              type="checkbox"
-              checked={simulateError}
-              onChange={(e: React.ChangeEvent<HTMLInputElement>) => onToggleSimulateError(e.target.checked)}
-            />
-            <span className="mentor-toggle__text">
-              <RotateCcw size={13} aria-hidden="true" /> Simulate API 500 Error
-            </span>
-          </label>
-        </div>
-      </section>
-
-      {/* 2. Search & Multi-Filter Control Bar */}
-      <div className="task-filter-bar" role="search" aria-label="Filter sprint tasks">
+      {/* Search & Filter Toolbar */}
+      <div className="task-filter-bar" role="search" aria-label="Filter tasks">
         <Input
           type="text"
           icon={Search}
           containerClassName="task-filter-bar__search"
-          placeholder="Search by title, assignee, or description..."
+          placeholder="Search tasks by title, owner, or details..."
           value={searchQuery}
           onChange={(e: React.ChangeEvent<HTMLInputElement>) => onSearchChange(e.target.value)}
           onClear={() => onSearchChange('')}
@@ -297,20 +264,20 @@ export default function TaskList({
         </div>
       </div>
 
-      {/* Screen-reader status announcement for filtering updates */}
+      {/* Screen-reader live region announcing filter counts */}
       <p className="sr-only" aria-live="polite">
         {isLoading
-          ? 'Loading sprint tasks...'
+          ? 'Loading tasks...'
           : error
-            ? 'Error loading sprint tasks.'
-            : `Showing ${tasks.length} sprint ${tasks.length === 1 ? 'task' : 'tasks'}.`}
+            ? 'Error loading tasks.'
+            : `Showing ${tasks.length} ${tasks.length === 1 ? 'task' : 'tasks'}.`}
       </p>
 
-      {/* 3. Conditional Rendering of the 4 Async UI States */}
+      {/* Error State vs Data Table (Loading, Data, Empty) */}
       {error && !isLoading && (
         <ErrorAlert
-          title="API Connection Failed (HTTP 500)"
-          message={error.message || 'Unable to retrieve tasks from server. The simulated network error is active.'}
+          title="Could not load tasks"
+          message={error.message || 'Something went wrong while fetching tasks.'}
           onRetry={onRetry}
           isRetrying={isLoading}
         />
@@ -321,10 +288,10 @@ export default function TaskList({
           data={tasks}
           columns={columns}
           keyExtractor={(task) => task.id}
-          caption="Sprint tasks table"
+          caption="Tasks table"
           isLoading={isLoading}
           rowClassName={(task) =>
-            task.status?.toLowerCase() === 'completed' ? 'task-list__row--completed' : ''
+            task.status === 'Completed' ? 'task-list__row--completed' : ''
           }
           skeletonRows={
             <>
@@ -336,11 +303,11 @@ export default function TaskList({
           }
           emptyState={
             <EmptyState
-              title={searchQuery ? `No tasks found matching "${searchQuery}"` : 'No sprint tasks found'}
+              title={searchQuery ? `No tasks found matching "${searchQuery}"` : 'No tasks found'}
               description={
                 hasActiveFilters
-                  ? 'None of your active tasks match the current filter criteria. Try resetting your filters.'
-                  : 'Your sprint board is currently empty. Create your first task to get started.'
+                  ? 'Try clearing your search or filters, or add a new task.'
+                  : 'Your task list is empty. Add your first task to get started.'
               }
               actionLabel="Create Task"
               onAction={onOpenCreateModal}
@@ -349,6 +316,30 @@ export default function TaskList({
           }
         />
       )}
+
+      {/* Subtle Demo Controls bar for testing slow loading and error states */}
+      <div className="demo-controls" aria-label="Demo controls">
+        <span className="demo-controls__label">Test UI States:</span>
+        <label className={`demo-pill ${slowNetwork ? 'demo-pill--active' : ''}`}>
+          <input
+            type="checkbox"
+            checked={slowNetwork}
+            onChange={(e: React.ChangeEvent<HTMLInputElement>) => onToggleSlowNetwork(e.target.checked)}
+          />
+          <Clock size={13} aria-hidden="true" />
+          <span>Slow Loading (1.5s)</span>
+        </label>
+
+        <label className={`demo-pill ${simulateError ? 'demo-pill--danger' : ''}`}>
+          <input
+            type="checkbox"
+            checked={simulateError}
+            onChange={(e: React.ChangeEvent<HTMLInputElement>) => onToggleSimulateError(e.target.checked)}
+          />
+          <AlertTriangle size={13} aria-hidden="true" />
+          <span>Simulate API Error</span>
+        </label>
+      </div>
     </div>
   );
 }

@@ -1,136 +1,32 @@
 .task-view-container {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 0.9rem;
 }
 
-/* 1. Mentor Testing Toolbar */
-.mentor-toolbar {
-  background: linear-gradient(135deg, #fef2f2 0%, #fff1f2 100%);
-  border: 1px solid #fecaca;
-  border-radius: 10px;
-  padding: 0.65rem 1rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-}
-
-.mentor-toolbar__label {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: #991b1b;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-
-.mentor-toolbar__icon {
-  color: #ef4444;
-}
-
-.mentor-toolbar__toggles {
-  display: flex;
-  align-items: center;
-  gap: 1.25rem;
-}
-
-.mentor-toggle {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  cursor: pointer;
-  user-select: none;
-}
-
-.mentor-toggle__text {
-  font-size: 0.8125rem;
-  font-weight: 600;
-  color: #4b5563;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-}
-
-.mentor-toggle input:checked + .mentor-toggle__text {
-  color: #1d4ed8;
-}
-
-.mentor-toggle--danger input:checked + .mentor-toggle__text {
-  color: #b91c1c;
-  font-weight: 700;
-}
-
-/* 2. Filter Bar */
+/* Search & Filter Bar */
 .task-filter-bar {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 10px;
+  background: var(--bg-surface, #ffffff);
+  border: 1px solid var(--border-subtle, #e2e8f0);
+  border-radius: 12px;
   padding: 0.75rem 1rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
   gap: 0.75rem;
+  box-shadow: var(--shadow-xs, 0 1px 2px rgba(15, 23, 42, 0.04));
 }
 
 .task-filter-bar__search {
-  position: relative;
-  display: flex;
-  align-items: center;
+  min-width: 240px;
   flex: 1;
-  min-width: 260px;
-}
-
-.task-filter-bar__search-icon {
-  position: absolute;
-  left: 0.75rem;
-  color: #94a3b8;
-  pointer-events: none;
-}
-
-.task-filter-bar__search-input {
-  width: 100%;
-  padding: 0.5rem 2rem 0.5rem 2.25rem;
-  border: 1px solid #cbd5e1;
-  border-radius: 8px;
-  font-size: 0.875rem;
-  font-family: inherit;
-  color: #0f172a;
-  background-color: #f8fafc;
-  outline: none;
-  transition: all 0.15s ease;
-}
-
-.task-filter-bar__search-input:focus {
-  background-color: #ffffff;
-  border-color: #2563eb;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
-}
-
-.task-filter-bar__clear-btn {
-  position: absolute;
-  right: 0.75rem;
-  background: none;
-  border: none;
-  color: #94a3b8;
-  font-size: 1.15rem;
-  cursor: pointer;
-  line-height: 1;
-  padding: 0;
-}
-
-.task-filter-bar__clear-btn:hover {
-  color: #0f172a;
 }
 
 .task-filter-bar__selects {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.55rem;
   flex-wrap: wrap;
 }
 
@@ -148,7 +44,7 @@
 }
 
 .filter-select {
-  padding: 0.45rem 0.85rem 0.45rem 1.85rem;
+  padding: 0.5rem 0.85rem 0.5rem 1.85rem;
   border: 1px solid #cbd5e1;
   border-radius: 8px;
   background-color: #ffffff;
@@ -157,7 +53,7 @@
   color: #334155;
   outline: none;
   cursor: pointer;
-  transition: border-color 0.15s ease;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .select-wrapper:not(:has(.select-icon)) .filter-select {
@@ -166,56 +62,16 @@
 
 .filter-select:focus {
   border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
 }
 
-/* 3. Table Layout */
-.task-list {
-  background: #ffffff;
-  border-radius: 12px;
-  border: 1px solid #e2e8f0;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-  overflow: hidden;
-}
-
-.task-list__table-wrapper {
-  overflow-x: auto;
-}
-
-.task-list__table {
-  width: 100%;
-  border-collapse: collapse;
-  text-align: left;
-  font-size: 0.875rem;
-}
-
-.task-list__th {
-  background-color: #f8fafc;
-  color: #475569;
-  font-weight: 600;
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  padding: 0.85rem 1rem;
-  border-bottom: 1px solid #e2e8f0;
-}
-
+/* Table Column Widths & Row Styles */
 .task-list__th--status {
-  width: 50px;
-  text-align: center;
+  width: 60px;
 }
 
 .task-list__th--actions {
-  text-align: center;
-  width: 70px;
-}
-
-.task-list__row {
-  border-bottom: 1px solid #f1f5f9;
-  transition: background-color 0.15s ease;
-}
-
-.task-list__row:hover {
-  background-color: #f8fafc;
+  width: 72px;
 }
 
 .task-list__row--completed {
@@ -223,29 +79,17 @@
   opacity: 0.82;
 }
 
-.task-list__td {
-  padding: 0.95rem 1rem;
-  color: #334155;
-  vertical-align: middle;
-}
-
-.task-list__td--actions {
-  text-align: center;
-}
-
-/* Status toggle checkbox */
 .task-list__status-toggle {
   background: none;
   border: none;
   cursor: pointer;
   color: #94a3b8;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  margin: 0 auto;
   padding: 4px;
-  border-radius: 4px;
-  transition: all 0.15s ease;
+  border-radius: 6px;
+  transition: color 0.15s ease, transform 0.15s ease;
 }
 
 .task-list__status-toggle:hover {
@@ -254,14 +98,13 @@
 }
 
 .task-list__status-toggle--done {
-  color: #059669 !important;
+  color: #059669;
 }
 
-/* Title & Description */
 .task-list__title-group {
   display: flex;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.6rem;
   flex-wrap: wrap;
 }
 
@@ -279,8 +122,8 @@
   font-size: 0.78rem;
   color: #64748b;
   margin: 0.25rem 0 0 0;
-  line-height: 1.4;
-  max-width: 500px;
+  line-height: 1.45;
+  max-width: 540px;
 }
 
 .task-list__meta-item {
@@ -289,24 +132,81 @@
   gap: 0.35rem;
   color: #475569;
   font-size: 0.8125rem;
+  white-space: nowrap;
 }
 
 .task-list__meta-icon {
   color: #94a3b8;
 }
 
-/* Actions */
 .task-list__action-btn {
   background: none;
   border: none;
   cursor: pointer;
   padding: 6px;
   border-radius: 6px;
-  transition: all 0.15s ease;
+  transition: background-color 0.15s ease, color 0.15s ease;
   color: #94a3b8;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .task-list__action-btn--delete:hover {
   background-color: #fee2e2;
   color: #ef4444;
+}
+
+/* Subtle Demo Controls Bar */
+.demo-controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  padding: 0.25rem 0.25rem 0;
+}
+
+.demo-controls__label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.demo-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 9999px;
+  border: 1px solid #e2e8f0;
+  background-color: #ffffff;
+  color: #475569;
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.15s ease;
+}
+
+.demo-pill input {
+  accent-color: #2563eb;
+  cursor: pointer;
+}
+
+.demo-pill:hover {
+  border-color: #cbd5e1;
+  color: #0f172a;
+}
+
+.demo-pill--active {
+  background-color: #eff6ff;
+  border-color: #93c5fd;
+  color: #1d4ed8;
+}
+
+.demo-pill--danger {
+  background-color: #fef2f2;
+  border-color: #fca5a5;
+  color: #b91c1c;
 }

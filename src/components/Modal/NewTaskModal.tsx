@@ -1,14 +1,14 @@
 import React, { useState, useId, useEffect } from 'react';
-import { X, PlusCircle, AlertCircle, Loader2, Bug } from 'lucide-react';
+import { X, PlusCircle, AlertCircle, Loader2, AlertTriangle } from 'lucide-react';
 import Button from '../Common/Button';
 import Input from '../Common/Input';
-import { 
-  CreateTaskDTO, 
-  TaskFormValues, 
-  TaskFormErrors, 
-  TaskFormTouched, 
-  TaskCategory, 
-  TaskPriority 
+import {
+  CreateTaskDTO,
+  TaskFormValues,
+  TaskFormErrors,
+  TaskFormTouched,
+  TaskCategory,
+  TaskPriority
 } from '../../types';
 import './NewTaskModal.css';
 
@@ -18,40 +18,62 @@ export interface NewTaskModalProps {
   onAddTask: (taskData: CreateTaskDTO, shouldSimulateServerError: boolean) => Promise<void> | void;
 }
 
+const DEFAULT_VALUES: TaskFormValues = {
+  title: '',
+  category: 'Frontend',
+  priority: 'Medium',
+  assignee: 'Bhushan Bade',
+  dueDate: '2026-11-28',
+  description: ''
+};
+
+// Pure validation function: checks every field and returns helpful error messages
+function validateForm(formValues: TaskFormValues): TaskFormErrors {
+  const errs: TaskFormErrors = {};
+
+  if (!formValues.title.trim()) {
+    errs.title = 'Task title is required.';
+  } else if (formValues.title.trim().length < 5) {
+    errs.title = 'Title must be at least 5 characters.';
+  } else if (formValues.title.trim().length > 100) {
+    errs.title = 'Title cannot exceed 100 characters.';
+  }
+
+  if (!formValues.assignee.trim()) {
+    errs.assignee = 'Assignee name is required.';
+  } else if (formValues.assignee.trim().length < 2) {
+    errs.assignee = 'Assignee name must be at least 2 characters.';
+  }
+
+  if (!formValues.dueDate) {
+    errs.dueDate = 'Due date is required.';
+  }
+
+  if (!formValues.description.trim()) {
+    errs.description = 'Task description is required.';
+  } else if (formValues.description.trim().length < 10) {
+    errs.description = `Description must be at least 10 characters (currently ${formValues.description.trim().length}).`;
+  }
+
+  return errs;
+}
+
 /**
- * NewTaskModal Component — Reusable UI & Accessible Form Validation (Day 4).
- * 
- * Demonstrates:
- * 1. Composition with reusable Input and Button components.
- * 2. Accessible form controls (labels, required markers, aria-invalid, aria-describedby, Escape key).
- * 3. Touch-tracked client validation and async submission error handling.
+ * Clean, accessible popup form for adding a new task.
  */
-export default function NewTaskModal({ 
-  isOpen, 
-  onClose, 
-  onAddTask 
+export default function NewTaskModal({
+  isOpen,
+  onClose,
+  onAddTask
 }: NewTaskModalProps): React.JSX.Element | null {
   const formId = useId();
-
-  // 1. Multi-field Form Values State
-  const [values, setValues] = useState<TaskFormValues>(() => ({
-    title: '',
-    category: 'Frontend',
-    priority: 'Medium',
-    assignee: 'Bhushan Bade',
-    dueDate: '2026-11-28',
-    description: ''
-  }));
-
-  // 2. Touched Fields State
+  const [values, setValues] = useState<TaskFormValues>(DEFAULT_VALUES);
   const [touched, setTouched] = useState<TaskFormTouched>({});
-
-  // 3. Asynchronous Submission & Error State
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
   const [serverError, setServerError] = useState<string>('');
   const [simulateServerError, setSimulateServerError] = useState<boolean>(false);
 
-  // Close modal with Escape key for keyboard accessibility
+  // Allow closing the modal with the Escape key
   useEffect(() => {
     if (!isOpen) return;
     const handleKeyDown = (e: KeyboardEvent): void => {
@@ -65,39 +87,8 @@ export default function NewTaskModal({
 
   if (!isOpen) return null;
 
-  // Validation Logic (Pure function returning TaskFormErrors)
-  const validate = (formValues: TaskFormValues): TaskFormErrors => {
-    const errs: TaskFormErrors = {};
-
-    if (!formValues.title.trim()) {
-      errs.title = 'Task title is required.';
-    } else if (formValues.title.trim().length < 5) {
-      errs.title = 'Title must be at least 5 characters.';
-    } else if (formValues.title.trim().length > 100) {
-      errs.title = 'Title cannot exceed 100 characters.';
-    }
-
-    if (!formValues.assignee.trim()) {
-      errs.assignee = 'Assignee name is required.';
-    } else if (formValues.assignee.trim().length < 2) {
-      errs.assignee = 'Assignee name must be at least 2 characters.';
-    }
-
-    if (!formValues.dueDate) {
-      errs.dueDate = 'Due date is required.';
-    }
-
-    if (!formValues.description.trim()) {
-      errs.description = 'Task description is required.';
-    } else if (formValues.description.trim().length < 10) {
-      errs.description = `Description must be at least 10 characters (currently ${formValues.description.trim().length}).`;
-    }
-
-    return errs;
-  };
-
-  const errors: TaskFormErrors = validate(values);
-  const isValid: boolean = Object.keys(errors).length === 0;
+  const errors = validateForm(values);
+  const isValid = Object.keys(errors).length === 0;
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
@@ -117,6 +108,7 @@ export default function NewTaskModal({
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>): Promise<void> => {
     e.preventDefault();
 
+    // Mark all fields touched so any missing field shows its error message
     setTouched({
       title: true,
       category: true,
@@ -143,23 +135,11 @@ export default function NewTaskModal({
       };
 
       await onAddTask(payload, simulateServerError);
-
-      setValues({
-        title: '',
-        category: 'Frontend',
-        priority: 'Medium',
-        assignee: 'Bhushan Bade',
-        dueDate: '2026-11-28',
-        description: ''
-      });
+      setValues(DEFAULT_VALUES);
       setTouched({});
       onClose();
     } catch (err: unknown) {
-      if (err instanceof Error) {
-        setServerError(err.message);
-      } else {
-        setServerError('Failed to submit task to API.');
-      }
+      setServerError(err instanceof Error ? err.message : 'Failed to save task.');
     } finally {
       setIsSubmitting(false);
     }
@@ -181,10 +161,10 @@ export default function NewTaskModal({
           <div className="modal-header__title-group">
             <PlusCircle className="modal-header__icon" size={22} aria-hidden="true" />
             <div>
-              <h3 id={`${formId}-modal-title`} className="modal-title">
-                Create Sprint Task
-              </h3>
-              <span className="modal-subtitle">Accessible Form with Validation & Touch Tracking</span>
+              <h2 id={`${formId}-modal-title`} className="modal-title">
+                Create New Task
+              </h2>
+              <span className="modal-subtitle">Add a task with its owner, priority, and due date</span>
             </div>
           </div>
           <button
@@ -206,14 +186,13 @@ export default function NewTaskModal({
             </div>
           )}
 
-          {/* Reusable Input: Title Field */}
           <Input
             id={`${formId}-title`}
             name="title"
             type="text"
             label="Task Title"
             required
-            placeholder="e.g., Integrate PostgreSQL connection pooling"
+            placeholder="e.g., Build search bar component"
             value={values.title}
             onChange={handleChange}
             onBlur={handleBlur}
@@ -223,7 +202,6 @@ export default function NewTaskModal({
             autoFocus
           />
 
-          {/* Category & Priority Grid */}
           <div className="form-row">
             <div className="form-group">
               <label htmlFor={`${formId}-category`} className="form-label">
@@ -237,12 +215,12 @@ export default function NewTaskModal({
                 onChange={handleChange}
                 disabled={isSubmitting}
               >
-                <option value="Frontend">Frontend (React)</option>
-                <option value="Backend">Backend (Node/Express)</option>
-                <option value="Database">Database (Postgres)</option>
+                <option value="Frontend">Frontend</option>
+                <option value="Backend">Backend</option>
+                <option value="Database">Database</option>
                 <option value="Architecture">Architecture</option>
-                <option value="Testing">Testing & QA</option>
-                <option value="Training">Intern Training</option>
+                <option value="Testing">Testing</option>
+                <option value="Training">Training</option>
               </select>
             </div>
 
@@ -265,7 +243,6 @@ export default function NewTaskModal({
             </div>
           </div>
 
-          {/* Reusable Inputs: Assignee & Due Date Grid */}
           <div className="form-row">
             <Input
               id={`${formId}-assignee`}
@@ -295,11 +272,10 @@ export default function NewTaskModal({
             />
           </div>
 
-          {/* Accessible Description Textarea */}
           <div className="form-group">
             <div className="form-label-row">
               <label htmlFor={`${formId}-description`} className="form-label">
-                Task Description & Acceptance Criteria <span className="form-required" aria-hidden="true">*</span>
+                Task Description <span className="form-required" aria-hidden="true">*</span>
               </label>
               <span className="form-char-count">{values.description.length} chars</span>
             </div>
@@ -311,7 +287,7 @@ export default function NewTaskModal({
               aria-invalid={descriptionError ? true : undefined}
               aria-describedby={descriptionError ? descriptionErrorId : undefined}
               className={`form-textarea ${descriptionError ? 'form-input--error' : ''}`}
-              placeholder="Describe what needs to be implemented and verified..."
+              placeholder="Write a short note explaining what needs to be done..."
               value={values.description}
               onChange={handleChange}
               onBlur={handleBlur}
@@ -324,7 +300,6 @@ export default function NewTaskModal({
             )}
           </div>
 
-          {/* Mentor Testing Feature: Simulate Server Failure */}
           <div className="form-test-mode">
             <label className="test-mode-toggle">
               <input
@@ -333,12 +308,11 @@ export default function NewTaskModal({
                 onChange={(e: React.ChangeEvent<HTMLInputElement>) => setSimulateServerError(e.target.checked)}
               />
               <span className="test-mode-label">
-                <Bug size={14} aria-hidden="true" /> Simulate Server Rejection (HTTP 422) for mentor testing
+                <AlertTriangle size={14} aria-hidden="true" /> Simulate server rejection (HTTP 422)
               </span>
             </label>
           </div>
 
-          {/* Modal Form Actions */}
           <div className="modal-actions">
             <Button variant="secondary" onClick={onClose} type="button" disabled={isSubmitting}>
               Cancel
@@ -349,7 +323,7 @@ export default function NewTaskModal({
               isLoading={isSubmitting}
               icon={isSubmitting ? Loader2 : PlusCircle}
             >
-              {isSubmitting ? 'Submitting to API...' : 'Create Task'}
+              {isSubmitting ? 'Saving...' : 'Create Task'}
             </Button>
           </div>
         </form>
