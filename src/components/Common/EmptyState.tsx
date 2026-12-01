@@ -1,11 +1,20 @@
 import React from 'react';
-import { SearchX, Plus, RefreshCw } from 'lucide-react';
+import { SearchX, Plus, RefreshCw, LucideIcon } from 'lucide-react';
 import Button from './Button';
 import './EmptyState.css';
 
+export interface EmptyStateProps {
+  title?: string;
+  description?: string;
+  actionLabel?: string;
+  onAction?: () => void;
+  onResetFilters?: (() => void) | null;
+  icon?: LucideIcon | React.ComponentType<{ size?: number }>;
+}
+
 /**
  * EmptyState Component — Demonstrates Empty UI State.
- * Handles both "no results matching search" and "no data created yet".
+ * Demonstrates: Nullable callbacks and typed Lucide icons.
  */
 export default function EmptyState({
   title = 'No tasks found',
@@ -14,7 +23,7 @@ export default function EmptyState({
   onAction,
   onResetFilters,
   icon: Icon = SearchX
-}) {
+}: EmptyStateProps): React.JSX.Element {
   return (
     <div className="empty-state">
       <div className="empty-state__icon-box">

@@ -1,15 +1,22 @@
 import React from 'react';
 import { Search, Bell, Plus } from 'lucide-react';
 import Button from '../Common/Button';
+import { UserProfile } from '../../types';
 import './Header.css';
+
+export interface HeaderProps {
+  pageTitle?: string;
+  pageSubtitle?: string;
+  user?: UserProfile;
+  searchQuery?: string;
+  onSearchChange: (query: string) => void;
+  onNewTaskClick: () => void;
+  notificationCount?: number;
+}
 
 /**
  * Reusable Header component.
- * Demonstrates:
- * - Props receiving (pageTitle, pageSubtitle, user, searchQuery, onSearchChange, onNewTaskClick)
- * - Controlled input pattern for the search bar
- * - Subcomponent composition (using Button)
- * - Event delegation for user interactions
+ * Demonstrates: Typed Props interface and controlled string input change handler.
  */
 export default function Header({
   pageTitle = 'Dashboard Overview',
@@ -19,7 +26,7 @@ export default function Header({
   onSearchChange,
   onNewTaskClick,
   notificationCount = 3
-}) {
+}: HeaderProps): React.JSX.Element {
   return (
     <header className="header">
       {/* Title & Context */}
@@ -32,14 +39,14 @@ export default function Header({
       <div className="header__actions">
         {/* Search Input Bar */}
         <div className="header__search">
-          <Search className="header__search-icon" size={17} />
+          <Search className="header__search-icon" size={17} aria-hidden="true" />
           <input
             type="text"
             className="header__search-input"
             placeholder="Search tasks, members..."
             value={searchQuery}
-            onChange={(e) => onSearchChange(e.target.value)}
-            aria-label="Search"
+            onChange={(e: React.ChangeEvent<HTMLInputElement>) => onSearchChange(e.target.value)}
+            aria-label="Search tasks and members"
           />
         </div>
 

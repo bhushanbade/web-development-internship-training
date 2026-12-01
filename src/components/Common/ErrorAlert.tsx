@@ -3,16 +3,23 @@ import { AlertOctagon, RotateCcw } from 'lucide-react';
 import Button from './Button';
 import './ErrorAlert.css';
 
+export interface ErrorAlertProps {
+  title?: string;
+  message: string;
+  onRetry?: () => void;
+  isRetrying?: boolean;
+}
+
 /**
  * ErrorAlert Component — Demonstrates Error UI State.
- * Renders error details and an actionable Retry button.
+ * Demonstrates: Optional callback and boolean state props.
  */
 export default function ErrorAlert({
   title = 'Failed to load data',
-  message = 'An unexpected network error occurred while communicating with the API.',
+  message,
   onRetry,
   isRetrying = false
-}) {
+}: ErrorAlertProps): React.JSX.Element {
   return (
     <div className="error-alert" role="alert">
       <div className="error-alert__icon-wrapper">

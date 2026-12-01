@@ -1,12 +1,21 @@
 import React from 'react';
+import { LucideIcon } from 'lucide-react';
+import { TrendDirection } from '../../types';
 import './SummaryCard.css';
+
+export interface SummaryCardProps {
+  title: string;
+  value: string | number;
+  change?: string;
+  changeType?: TrendDirection;
+  icon?: LucideIcon | React.ComponentType<{ size?: number }>;
+  trendLabel?: string;
+  accentColor?: string;
+}
 
 /**
  * Reusable Summary Card component.
- * Demonstrates:
- * - Props receiving (title, value, change, changeType, icon, trendLabel)
- * - Conditional rendering and class assignment
- * - Component composition and clean markup
+ * Demonstrates: Typed string/number union for values and typed TrendDirection.
  */
 export default function SummaryCard({
   title,
@@ -16,7 +25,7 @@ export default function SummaryCard({
   icon: Icon,
   trendLabel = 'vs last period',
   accentColor = '#3b82f6'
-}) {
+}: SummaryCardProps): React.JSX.Element {
   const isPositive = changeType === 'positive';
   const isNegative = changeType === 'negative';
 

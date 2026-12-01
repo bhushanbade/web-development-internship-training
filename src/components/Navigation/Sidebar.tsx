@@ -7,12 +7,14 @@ import {
   Settings, 
   Layers,
   ChevronLeft,
-  ChevronRight
+  ChevronRight,
+  LucideIcon
 } from 'lucide-react';
+import { NavigationItem, NavigationTab } from '../../types';
 import './Sidebar.css';
 
 // Icon registry mapping string icon keys to Lucide icon components
-const iconMap = {
+const iconMap: Record<string, LucideIcon> = {
   LayoutDashboard,
   CheckSquare,
   Users,
@@ -20,12 +22,17 @@ const iconMap = {
   Settings
 };
 
+export interface SidebarProps {
+  items?: NavigationItem[];
+  activeTab?: NavigationTab;
+  onSelectTab: (tabId: NavigationTab) => void;
+  isCollapsed?: boolean;
+  onToggleCollapse: () => void;
+}
+
 /**
  * Reusable Navigation Sidebar component.
- * Demonstrates:
- * - Props: items, activeTab, onSelectTab, isCollapsed, onToggleCollapse
- * - Dynamic rendering with Array.map() and key props
- * - Event handling via callback props (lifting state up)
+ * Demonstrates: Typed NavigationTab union parameters and Record<string, LucideIcon> mappings.
  */
 export default function Sidebar({
   items = [],
@@ -33,7 +40,7 @@ export default function Sidebar({
   onSelectTab,
   isCollapsed = false,
   onToggleCollapse
-}) {
+}: SidebarProps): React.JSX.Element {
   return (
     <aside className={`sidebar ${isCollapsed ? 'sidebar--collapsed' : ''}`}>
       {/* Brand Logo & Name */}
@@ -66,8 +73,9 @@ export default function Sidebar({
                   className={`sidebar__link ${isActive ? 'sidebar__link--active' : ''}`}
                   onClick={() => onSelectTab(item.id)}
                   title={isCollapsed ? item.label : undefined}
+                  aria-current={isActive ? 'page' : undefined}
                 >
-                  <IconComponent className="sidebar__link-icon" size={20} />
+                  <IconComponent className="sidebar__link-icon" size={20} aria-hidden="true" />
                   {!isCollapsed && <span className="sidebar__link-label">{item.label}</span>}
                   {!isCollapsed && item.badge && (
                     <span className="sidebar__badge">{item.badge}</span>
@@ -85,9 +93,10 @@ export default function Sidebar({
           type="button"
           className="sidebar__toggle-btn"
           onClick={onToggleCollapse}
+          aria-expanded={!isCollapsed}
           aria-label={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
         >
-          {isCollapsed ? <ChevronRight size={18} /> : <ChevronLeft size={18} />}
+          {isCollapsed ? <ChevronRight size={18} aria-hidden="true" /> : <ChevronLeft size={18} aria-hidden="true" />}
           {!isCollapsed && <span>Collapse Sidebar</span>}
         </button>
       </div>
