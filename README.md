@@ -16,11 +16,11 @@ A clean, simple, and accessible task dashboard built step-by-step for the **20-D
 
 ## 📌 Completed Progress (Up to Day 4)
 
-- ✅ **Day 1:** React basics — reusable `Header`, `Sidebar`, `SummaryCard`, `Badge`, and `Button` ([DAY1_COMPONENT_TREE.md](file:///d:/PugArch/web_development_training/DAY1_COMPONENT_TREE.md))
+- ✅ **Day 1:** React basics — reusable `Header`, `Sidebar`, `SummaryCard`, `Badge`, and `Button` ([DAY1_COMPONENT_TREE.md](./DAY1_COMPONENT_TREE.md))
 - ✅ **Day 2:** Controlled forms with validation, `useEffect` + `AbortController` search cleanup, and loading / error / empty / success states
-- ✅ **Day 3:** Strict TypeScript types, interfaces, and API contracts ([src/types/index.ts](file:///d:/PugArch/web_development_training/src/types/index.ts))
-- ✅ **Day 4:** Reusable `Button`, `Input`, and generic `DataTable<T>`, WAI-ARIA accessibility, and Vitest + React Testing Library tests ([src/__tests__](file:///d:/PugArch/web_development_training/src/__tests__))
-- 📝 **Days 5–20:** Documented in [FUTURE_DAYS_NOTE.md](file:///d:/PugArch/web_development_training/FUTURE_DAYS_NOTE.md) for upcoming days.
+- ✅ **Day 3:** Strict TypeScript types, interfaces, and API contracts ([src/types/index.ts](./src/types/index.ts))
+- ✅ **Day 4:** Reusable `Button`, `Input`, and generic `DataTable<T>`, WAI-ARIA accessibility, and Vitest + React Testing Library tests ([src/__tests__](./src/__tests__))
+- ⏳ **Days 5–20:** Upcoming modules (Frontend Checkpoint, Next.js, Node/Express + PostgreSQL, Auth, Laravel, Angular, and Final Capstone)
 
 ---
 
