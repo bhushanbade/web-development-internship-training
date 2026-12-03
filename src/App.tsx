@@ -16,6 +16,7 @@ import TaskList from './components/TaskList/TaskList';
 import NewTaskModal from './components/Modal/NewTaskModal';
 import Button from './components/Common/Button';
 import Toast from './components/Common/Toast';
+import ErrorBoundary from './components/Common/ErrorBoundary';
 
 // Page Views
 import TeamView from './components/Views/TeamView';
@@ -40,7 +41,7 @@ const PAGE_META: Record<NavigationTab, { title: string; subtitle: string }> = {
   tasks: { title: 'All Tasks', subtitle: 'Search, filter, update, or add tasks' },
   team: { title: 'Team', subtitle: 'People collaborating on this project' },
   analytics: { title: 'Progress', subtitle: 'See how much work is done and what is next' },
-  settings: { title: 'Settings', subtitle: 'Training milestones (Days 1–4) and future plan' }
+  settings: { title: 'Settings', subtitle: 'Training milestones (Days 1–5) and component tree' }
 };
 
 const TEAM_MEMBERS: TeamMember[] = [
@@ -51,16 +52,16 @@ const TEAM_MEMBERS: TeamMember[] = [
 ];
 
 /**
- * Root App Component — Clean, simple layout connecting Sidebar, Header, and current tab view.
+ * Root App Component — Clean, responsive layout connecting Sidebar, Header, and active view.
  */
 function App(): React.JSX.Element {
   const [activeTab, setActiveTab] = useState<NavigationTab>('overview');
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState<boolean>(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState<boolean>(false);
   const [filterPeriod, setFilterPeriod] = useState<TimeframePeriod>('today');
   const [isTaskModalOpen, setIsTaskModalOpen] = useState<boolean>(false);
   const [toast, setToast] = useState<ToastState>({ message: '', type: 'success' });
 
-  // All task fetching, filtering, and CRUD actions live inside useTasks()
   const {
     tasks,
     isLoading,
@@ -86,6 +87,10 @@ function App(): React.JSX.Element {
 
   const completedCount = tasks.filter((t) => t.status === 'Completed').length;
   const inProgressCount = tasks.filter((t) => t.status === 'In Progress').length;
+  const activeReminders = tasks
+    .filter((t) => t.status !== 'Completed')
+    .map((t) => `${t.title} (${t.priority})`);
+
   const currentStats = initialStats[filterPeriod];
   const currentMeta = PAGE_META[activeTab];
 
@@ -139,12 +144,22 @@ function App(): React.JSX.Element {
 
   return (
     <div className="app-layout">
+      {isMobileMenuOpen && (
+        <div
+          className="mobile-backdrop"
+          onClick={() => setIsMobileMenuOpen(false)}
+          aria-hidden="true"
+        />
+      )}
+
       <Sidebar
         items={navigationItems}
         activeTab={activeTab}
         onSelectTab={setActiveTab}
         isCollapsed={isSidebarCollapsed}
         onToggleCollapse={() => setIsSidebarCollapsed(!isSidebarCollapsed)}
+        isMobileOpen={isMobileMenuOpen}
+        onCloseMobile={() => setIsMobileMenuOpen(false)}
       />
 
       <div className="app-main-wrapper">
@@ -155,134 +170,136 @@ function App(): React.JSX.Element {
           searchQuery={searchQuery}
           onSearchChange={setSearchQuery}
           onNewTaskClick={() => setIsTaskModalOpen(true)}
-          notificationCount={tasks.length}
+          notificationCount={activeReminders.length}
+          notifications={activeReminders}
+          isMobileMenuOpen={isMobileMenuOpen}
+          onMobileMenuToggle={() => setIsMobileMenuOpen((prev) => !prev)}
         />
 
         <main className="app-content">
-          {activeTab === 'overview' && (
-            <>
-              {/* Timeframe Switcher */}
-              <div className="filter-toolbar">
-                <div className="filter-toolbar__left">
-                  <span className="filter-toolbar__label">
-                    <Filter size={14} aria-hidden="true" />
-                    <span>View:</span>
-                  </span>
-                  <div className="filter-toolbar__buttons">
-                    {(['today', 'week', 'month'] as TimeframePeriod[]).map((period) => (
-                      <button
-                        key={period}
-                        type="button"
-                        className={`filter-btn ${filterPeriod === period ? 'filter-btn--active' : ''}`}
-                        onClick={() => setFilterPeriod(period)}
-                      >
-                        {period === 'today' ? 'Today' : period === 'week' ? 'This Week' : 'This Month'}
-                      </button>
-                    ))}
+          <ErrorBoundary onReset={retry}>
+            {activeTab === 'overview' && (
+              <>
+                <div className="filter-toolbar">
+                  <div className="filter-toolbar__left">
+                    <span className="filter-toolbar__label">
+                      <Filter size={14} aria-hidden="true" />
+                      <span>View:</span>
+                    </span>
+                    <div className="filter-toolbar__buttons">
+                      {(['today', 'week', 'month'] as TimeframePeriod[]).map((period) => (
+                        <button
+                          key={period}
+                          type="button"
+                          className={`filter-btn ${filterPeriod === period ? 'filter-btn--active' : ''}`}
+                          onClick={() => setFilterPeriod(period)}
+                        >
+                          {period === 'today' ? 'Today' : period === 'week' ? 'This Week' : 'This Month'}
+                        </button>
+                      ))}
+                    </div>
                   </div>
+
+                  <span className="filter-toolbar__timestamp">
+                    <Clock size={14} aria-hidden="true" />
+                    <span>{isLoading ? 'Loading tasks...' : `${tasks.length} tasks shown`}</span>
+                  </span>
                 </div>
 
-                <span className="filter-toolbar__timestamp">
-                  <Clock size={14} aria-hidden="true" />
-                  <span>{isLoading ? 'Loading tasks...' : `${tasks.length} tasks shown`}</span>
-                </span>
-              </div>
+                <section className="summary-cards-grid" aria-label="Key numbers">
+                  <SummaryCard
+                    title="Total Tasks"
+                    value={filterPeriod === 'today' ? tasks.length : currentStats.totalTasks}
+                    change={currentStats.trends.totalTasks}
+                    changeType="positive"
+                    icon={CheckSquare}
+                    accentColor="#2563eb"
+                    trendLabel="on your list"
+                  />
+                  <SummaryCard
+                    title="Completed"
+                    value={filterPeriod === 'today' ? completedCount : currentStats.completedTasks}
+                    change={currentStats.trends.completedTasks}
+                    changeType="positive"
+                    icon={CheckCircle2}
+                    accentColor="#059669"
+                    trendLabel="finished"
+                  />
+                  <SummaryCard
+                    title="In Progress"
+                    value={filterPeriod === 'today' ? inProgressCount : currentStats.activeProjects}
+                    change={currentStats.trends.activeProjects}
+                    changeType="neutral"
+                    icon={Clock}
+                    accentColor="#7c3aed"
+                    trendLabel="active right now"
+                  />
+                  <SummaryCard
+                    title="Team Ready"
+                    value={currentStats.teamAvailability}
+                    change={currentStats.trends.teamAvailability}
+                    changeType="positive"
+                    icon={Users}
+                    accentColor="#d97706"
+                    trendLabel="availability"
+                  />
+                </section>
 
-              {/* 4 Summary Cards */}
-              <section className="summary-cards-grid" aria-label="Key numbers">
-                <SummaryCard
-                  title="Total Tasks"
-                  value={filterPeriod === 'today' ? tasks.length : currentStats.totalTasks}
-                  change={currentStats.trends.totalTasks}
-                  changeType="positive"
-                  icon={CheckSquare}
-                  accentColor="#2563eb"
-                  trendLabel="on your list"
-                />
-                <SummaryCard
-                  title="Completed"
-                  value={filterPeriod === 'today' ? completedCount : currentStats.completedTasks}
-                  change={currentStats.trends.completedTasks}
-                  changeType="positive"
-                  icon={CheckCircle2}
-                  accentColor="#059669"
-                  trendLabel="finished"
-                />
-                <SummaryCard
-                  title="In Progress"
-                  value={filterPeriod === 'today' ? inProgressCount : currentStats.activeProjects}
-                  change={currentStats.trends.activeProjects}
-                  changeType="neutral"
-                  icon={Clock}
-                  accentColor="#7c3aed"
-                  trendLabel="active right now"
-                />
-                <SummaryCard
-                  title="Team Ready"
-                  value={currentStats.teamAvailability}
-                  change={currentStats.trends.teamAvailability}
-                  changeType="positive"
-                  icon={Users}
-                  accentColor="#d97706"
-                  trendLabel="availability"
-                />
-              </section>
+                <section className="tab-pane" aria-label="Task list">
+                  <div className="section-header">
+                    <div>
+                      <h2 className="section-title">Tasks</h2>
+                      <p className="section-subtitle">Search, filter, mark complete, or add a new task</p>
+                    </div>
+                    <div className="section-actions">
+                      <Button
+                        variant="secondary"
+                        size="small"
+                        icon={RotateCcw}
+                        onClick={retry}
+                        disabled={isLoading}
+                      >
+                        Refresh
+                      </Button>
+                      <Button
+                        variant="primary"
+                        size="small"
+                        onClick={() => setIsTaskModalOpen(true)}
+                      >
+                        + Add Task
+                      </Button>
+                    </div>
+                  </div>
+                  {taskBoard}
+                </section>
+              </>
+            )}
 
-              {/* Clean Full-Width Tasks Section */}
-              <section className="tab-pane" aria-label="Task list">
+            {activeTab === 'tasks' && (
+              <section className="tab-pane" aria-label="All tasks">
                 <div className="section-header">
                   <div>
-                    <h2 className="section-title">Tasks</h2>
-                    <p className="section-subtitle">Search, filter, mark complete, or add a new task</p>
+                    <h2 className="section-title">Task Board</h2>
+                    <p className="section-subtitle">Manage all tasks across your workspace</p>
                   </div>
-                  <div className="section-actions">
-                    <Button
-                      variant="secondary"
-                      size="small"
-                      icon={RotateCcw}
-                      onClick={retry}
-                      disabled={isLoading}
-                    >
-                      Refresh
-                    </Button>
-                    <Button
-                      variant="primary"
-                      size="small"
-                      onClick={() => setIsTaskModalOpen(true)}
-                    >
-                      + Add Task
-                    </Button>
-                  </div>
+                  <Button
+                    variant="primary"
+                    size="medium"
+                    onClick={() => setIsTaskModalOpen(true)}
+                  >
+                    + New Task
+                  </Button>
                 </div>
                 {taskBoard}
               </section>
-            </>
-          )}
+            )}
 
-          {activeTab === 'tasks' && (
-            <section className="tab-pane" aria-label="All tasks">
-              <div className="section-header">
-                <div>
-                  <h2 className="section-title">Task Board</h2>
-                  <p className="section-subtitle">Manage all tasks across your workspace</p>
-                </div>
-                <Button
-                  variant="primary"
-                  size="medium"
-                  onClick={() => setIsTaskModalOpen(true)}
-                >
-                  + New Task
-                </Button>
-              </div>
-              {taskBoard}
-            </section>
-          )}
+            {activeTab === 'team' && <TeamView members={TEAM_MEMBERS} />}
 
-          {activeTab === 'team' && <TeamView members={TEAM_MEMBERS} />}
+            {activeTab === 'analytics' && <ProgressView tasks={tasks} />}
 
-          {activeTab === 'analytics' && <ProgressView tasks={tasks} />}
-
-          {activeTab === 'settings' && <SettingsView />}
+            {activeTab === 'settings' && <SettingsView />}
+          </ErrorBoundary>
         </main>
       </div>
 
