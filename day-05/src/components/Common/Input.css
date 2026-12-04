@@ -1,0 +1,122 @@
+.ui-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  flex: 1;
+}
+
+.ui-field__label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.ui-field__label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #334155;
+}
+
+.ui-field__required {
+  color: #ef4444;
+}
+
+.ui-field__valid {
+  font-size: 0.725rem;
+  color: #059669;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.ui-field__control-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.ui-field__icon {
+  position: absolute;
+  left: 0.75rem;
+  color: #94a3b8;
+  pointer-events: none;
+}
+
+.ui-field__input {
+  width: 100%;
+  padding: 0.6rem 0.85rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-family: inherit;
+  color: #0f172a;
+  background-color: #ffffff;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.ui-field__input--with-icon {
+  padding-left: 2.25rem;
+}
+
+.ui-field__input--with-clear {
+  padding-right: 2.1rem;
+}
+
+.ui-field__input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.ui-field__input:disabled {
+  background-color: #f1f5f9;
+  color: #64748b;
+  cursor: not-allowed;
+}
+
+.ui-field__input--error {
+  border-color: #ef4444;
+  background-color: #fff5f5;
+}
+
+.ui-field__input--error:focus {
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15);
+}
+
+.ui-field__clear-btn {
+  position: absolute;
+  right: 0.65rem;
+  background: none;
+  border: none;
+  color: #94a3b8;
+  font-size: 1.15rem;
+  cursor: pointer;
+  line-height: 1;
+  padding: 2px 4px;
+  border-radius: 4px;
+}
+
+.ui-field__clear-btn:hover {
+  color: #0f172a;
+  background-color: #f1f5f9;
+}
+
+.ui-field__clear-btn:focus-visible {
+  outline: 2px solid #2563eb;
+}
+
+.ui-field__helper {
+  font-size: 0.75rem;
+  color: #64748b;
+}
+
+.ui-field__error {
+  font-size: 0.75rem;
+  color: #dc2626;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.15rem;
+}
