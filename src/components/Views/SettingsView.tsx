@@ -79,11 +79,12 @@ const completedMilestones = [
   { day: 'Day 2', title: 'Forms & Loading States', detail: 'Searchable list, form validation, loading skeletons, errors, and toast alerts.' },
   { day: 'Day 3', title: 'TypeScript Safety', detail: 'Clear data shapes and strict type checks across every component.' },
   { day: 'Day 4', title: 'Reusable UI & Tests', detail: 'Reusable buttons, inputs, tables, accessibility, and automated tests.' },
-  { day: 'Day 5', title: 'Front-End Checkpoint', detail: 'Responsive mobile drawer, ErrorBoundary recovery, interactive notifications, and asset cleanup.' }
+  { day: 'Day 5', title: 'Front-End Checkpoint', detail: 'Responsive mobile drawer, ErrorBoundary recovery, interactive notifications, and asset cleanup.' },
+  { day: 'Day 6', title: 'Next.js App Router', detail: 'Multi-page app inside nextjs-app/ with shared layouts, nested /tasks routes, and dynamic /tasks/[id].' }
 ];
 
 const upcomingMilestones = [
-  { days: 'Days 6–7', title: 'Next.js — App Router pages and data fetching' },
+  { days: 'Day 7', title: 'Next.js Data Fetching — server/client fetch, caching & error boundaries' },
   { days: 'Days 8–12', title: 'Backend & Database — Express APIs, PostgreSQL, login & docs' },
   { days: 'Days 13–17', title: 'Laravel & Angular — MVC APIs and Angular frontend' },
   { days: 'Days 18–20', title: 'Final Capstone — Full-stack connection, polish & presentation' }
@@ -153,10 +154,10 @@ export default function SettingsView(): React.JSX.Element {
       <div className="panel-card">
         <div className="panel-card__header">
           <div>
-            <h2 className="panel-card__title">Completed Work (Days 1–5)</h2>
-            <p className="section-subtitle">Everything active in this app right now</p>
+            <h2 className="panel-card__title">Completed Work (Days 1–6)</h2>
+            <p className="section-subtitle">Everything active across the Vite &amp; Next.js workspaces</p>
           </div>
-          <Badge variant="success" size="small">Up to Day 5</Badge>
+          <Badge variant="success" size="small">Up to Day 6</Badge>
         </div>
         <div className="settings-checklist">
           {completedMilestones.map((item) => (
@@ -174,7 +175,7 @@ export default function SettingsView(): React.JSX.Element {
       <div className="panel-card">
         <div className="panel-card__header">
           <div>
-            <h2 className="panel-card__title">Future Days Note (Days 6–20)</h2>
+            <h2 className="panel-card__title">Future Days Note (Days 7–20)</h2>
             <p className="section-subtitle">Planned modules ready to build when requested next</p>
           </div>
           <Badge variant="neutral" size="small">Upcoming</Badge>
