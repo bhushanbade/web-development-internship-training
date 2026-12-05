@@ -1,0 +1,33 @@
+### Health Check
+GET http://localhost:4000/health
+
+### List All Tasks
+GET http://localhost:4000/api/tasks
+
+### Filter Tasks by Status
+GET http://localhost:4000/api/tasks?status=Completed
+
+### Get Task By ID
+GET http://localhost:4000/api/tasks/1
+
+### Create Task
+POST http://localhost:4000/api/tasks
+Content-Type: application/json
+
+{
+  "title": "Build PostgreSQL schema",
+  "description": "Prepare relational tables for Day 9",
+  "priority": "High",
+  "assignee": "Bhushan Bade"
+}
+
+### Update Task
+PATCH http://localhost:4000/api/tasks/1
+Content-Type: application/json
+
+{
+  "status": "In Progress"
+}
+
+### Delete Task
+DELETE http://localhost:4000/api/tasks/1

@@ -4,7 +4,7 @@ A hands-on technical training workspace completed as part of the **PugArch Techn
 
 ## Overview
 
-This repository contains the practical work completed from **Day 1 to Day 6**, covering React fundamentals, controlled forms, asynchronous API state, TypeScript, reusable accessible UI components, automated front-end testing, responsive UI polish, and Next.js App Router.
+This repository contains the practical work completed from **Day 1 to Day 10**, covering React fundamentals, controlled forms, asynchronous API state, TypeScript, reusable accessible UI components, Next.js App Router, server/client data fetching and caching, Node.js/Express REST APIs, PostgreSQL data modeling, and connecting Express to PostgreSQL.
 
 ## Day-wise Work
 
@@ -16,10 +16,14 @@ This repository contains the practical work completed from **Day 1 to Day 6**, c
 | Day 4 | Reusable `Button`, `Input`, `DataTable`, accessibility (WAI-ARIA), and Vitest + React Testing Library tests |
 | Day 5 | Front-end checkpoint — `ErrorBoundary`, responsive mobile drawer, interactive notifications, and UI polish |
 | Day 6 | Next.js App Router — multi-page app with shared root/nested layouts, `/tasks/[id]` dynamic route, and Server/Client Components |
+| Day 7 | Next.js data fetching & UI states — ISR (`revalidate = 60`), `force-dynamic`, `loading.tsx`, `error.tsx`, `notFound()`, and `revalidatePath()` API routes |
+| Day 8 | Node.js & Express REST API — layered router/controller/service architecture, centralized error middleware, in-memory CRUD, and Supertest integration tests |
+| Day 9 | PostgreSQL & data modeling — normalized schema (`users`, `projects`, `tasks`, `task_comments`), constraints, indexes, Mermaid ER diagram, and parameterized SQL queries |
+| Day 10 | Express + PostgreSQL integration — `pg` connection pool, schema migration runner, parameterized repository queries, and `pg-mem` integration tests |
 
 ## Project — PugArch Task Hub
 
-**PugArch Task Hub** is a task and sprint management dashboard built incrementally across each training day.
+**PugArch Task Hub** is a task and sprint management system built incrementally across each training day.
 
 ### Key Features
 
@@ -30,14 +34,16 @@ This repository contains the practical work completed from **Day 1 to Day 6**, c
 - Top-level `ErrorBoundary` for runtime crash recovery
 - Reusable accessible `Button`, `Input`, and generic `DataTable` components
 - Responsive desktop sidebar and mobile slide-in navigation drawer
-- Multi-route Next.js App Router version (`/`, `/tasks`, `/tasks/[id]`, `/team`, `/progress`)
-- Automated unit and integration tests with Vitest and React Testing Library
+- Multi-route Next.js App Router app with server/client data fetching, ISR caching, `loading.tsx`, and `error.tsx`
+- Layered Express REST API (`router` -> `controller` -> `service`/`repository`) with centralized error handling
+- PostgreSQL relational schema, foreign keys, `CHECK` constraints, indexes, and parameterized SQL queries
 
 ## Technologies & Tools
 
-- **Languages:** TypeScript, JavaScript, HTML, CSS
+- **Languages:** TypeScript, JavaScript, SQL, HTML, CSS
 - **Frontend:** React 19, Next.js 15 (App Router), Vite, Lucide Icons
-- **Testing & Quality:** Vitest, React Testing Library, `jsdom`, `oxlint`, TypeScript (`tsc`)
+- **Backend & Database:** Node.js, Express, PostgreSQL (`pg`), `pg-mem`
+- **Testing & Quality:** Vitest, Supertest, React Testing Library, `jsdom`, `oxlint`, TypeScript (`tsc`)
 - **Tools:** Git, GitHub, VS Code, Vercel
 
 ## Project Structure
@@ -51,28 +57,12 @@ web-development-internship-training/
 ├── day-04/    # Reusable UI components, accessibility & front-end testing
 ├── day-05/    # Front-end checkpoint - responsive UI, ErrorBoundary & polish
 ├── day-06/    # Next.js App Router - shared layouts, dynamic routes & Server/Client Components
+├── day-07/    # Next.js data fetching, caching/ISR & loading/error UI states
+├── day-08/    # Node.js & Express REST API (layered in-memory CRUD + Supertest)
+├── day-09/    # PostgreSQL data modeling (ER diagram, migrations & sample queries)
+├── day-10/    # Express + PostgreSQL integration (pg pool & parameterized CRUD)
 ├── .gitignore
 ├── LICENSE
 ├── README.md
 └── vercel.json
-```
-
-## How to Run
-
-### React + TypeScript Dashboard (Days 1–5)
-```bash
-cd day-05
-npm install
-npm run dev     # http://localhost:5173
-npm test        # Run automated tests
-npm run build   # Type-check and production build
-```
-
-### Next.js App Router App (Day 6)
-```bash
-cd day-06
-npm install
-npm run dev       # http://localhost:3000
-npm run typecheck # TypeScript check
-npm run build     # Production build
 ```
