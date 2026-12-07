@@ -1,0 +1,319 @@
+openapi: 3.0.3
+info:
+  title: PugArch Task Hub API (Day 12)
+  version: 1.0.0
+  description: REST API with OpenAPI 3.0 documentation, Zod request validation, pagination metadata, and automated Supertest contract tests.
+servers:
+  - url: http://localhost:4012
+    description: Local development server
+tags:
+  - name: System
+    description: Service health and specification endpoints
+  - name: Tasks
+    description: Task management CRUD with pagination and filtering
+paths:
+  /health:
+    get:
+      tags: [System]
+      summary: Health check
+      responses:
+        '200':
+          description: Service and database connectivity status
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: ok
+                  database:
+                    type: string
+                    example: connected
+  /api/tasks:
+    get:
+      tags: [Tasks]
+      summary: List tasks with pagination, filtering, and sorting
+      parameters:
+        - in: query
+          name: page
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+        - in: query
+          name: limit
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 50
+            default: 10
+        - in: query
+          name: status
+          schema:
+            type: string
+            enum: [Pending, In Progress, Completed]
+        - in: query
+          name: priority
+          schema:
+            type: string
+            enum: [Low, Medium, High]
+        - in: query
+          name: search
+          schema:
+            type: string
+        - in: query
+          name: sortBy
+          schema:
+            type: string
+            enum: [id, created_at, priority, status, title]
+            default: id
+        - in: query
+          name: sortOrder
+          schema:
+            type: string
+            enum: [asc, desc]
+            default: desc
+      responses:
+        '200':
+          description: Paginated list of tasks
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedTaskListResponse'
+        '400':
+          description: Invalid query parameter
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+    post:
+      tags: [Tasks]
+      summary: Create a new task
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateTaskRequest'
+      responses:
+        '201':
+          description: Created task
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SingleTaskResponse'
+        '400':
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /api/tasks/{id}:
+    parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+    get:
+      tags: [Tasks]
+      summary: Fetch a single task by ID
+      responses:
+        '200':
+          description: Task record
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SingleTaskResponse'
+        '400':
+          description: Invalid numeric ID
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Task not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+    patch:
+      tags: [Tasks]
+      summary: Partially update an existing task
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateTaskRequest'
+      responses:
+        '200':
+          description: Updated task record
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SingleTaskResponse'
+        '400':
+          description: Validation error or invalid task ID
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Task not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+    delete:
+      tags: [Tasks]
+      summary: Delete a task by ID
+      responses:
+        '204':
+          description: Task deleted successfully
+        '400':
+          description: Invalid numeric ID
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Task not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+components:
+  schemas:
+    Task:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 1
+        title:
+          type: string
+          example: Document API with OpenAPI
+        description:
+          type: string
+          example: Serve Swagger UI at /api-docs
+        status:
+          type: string
+          enum: [Pending, In Progress, Completed]
+        priority:
+          type: string
+          enum: [Low, Medium, High]
+        assignee:
+          type: string
+          example: Bhushan Bade
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+    CreateTaskRequest:
+      type: object
+      required: [title]
+      properties:
+        title:
+          type: string
+          minLength: 3
+          maxLength: 160
+        description:
+          type: string
+          maxLength: 1000
+        priority:
+          type: string
+          enum: [Low, Medium, High]
+        status:
+          type: string
+          enum: [Pending, In Progress, Completed]
+        assignee:
+          type: string
+          minLength: 2
+          maxLength: 100
+    UpdateTaskRequest:
+      type: object
+      minProperties: 1
+      properties:
+        title:
+          type: string
+          minLength: 3
+          maxLength: 160
+        description:
+          type: string
+          maxLength: 1000
+        status:
+          type: string
+          enum: [Pending, In Progress, Completed]
+        priority:
+          type: string
+          enum: [Low, Medium, High]
+        assignee:
+          type: string
+          minLength: 2
+          maxLength: 100
+    PaginationMeta:
+      type: object
+      properties:
+        page:
+          type: integer
+          example: 1
+        limit:
+          type: integer
+          example: 10
+        total:
+          type: integer
+          example: 25
+        totalPages:
+          type: integer
+          example: 3
+        hasNextPage:
+          type: boolean
+        hasPrevPage:
+          type: boolean
+    PaginatedTaskListResponse:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/Task'
+        meta:
+          $ref: '#/components/schemas/PaginationMeta'
+    SingleTaskResponse:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/Task'
+    ValidationDetail:
+      type: object
+      properties:
+        field:
+          type: string
+          example: body.title
+        message:
+          type: string
+          example: Title must be at least 3 characters
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: object
+          properties:
+            code:
+              type: string
+              example: VALIDATION_ERROR
+            message:
+              type: string
+              example: Request validation failed
+            statusCode:
+              type: integer
+              example: 400
+            details:
+              type: array
+              items:
+                $ref: '#/components/schemas/ValidationDetail'

@@ -4,7 +4,7 @@ A hands-on technical training workspace completed as part of the **PugArch Techn
 
 ## Overview
 
-This repository contains the practical work completed from **Day 1 to Day 11**, covering React fundamentals, controlled forms, asynchronous API state, TypeScript, reusable accessible UI components, Next.js App Router, server/client data fetching and caching, Node.js/Express REST APIs, PostgreSQL data modeling, Express + PostgreSQL integration, and authentication/authorization (JWT + RBAC).
+This repository contains the practical work completed from **Day 1 to Day 13**, covering React fundamentals, controlled forms, asynchronous API state, TypeScript, reusable accessible UI components, Next.js App Router, server/client data fetching and caching, Node.js/Express REST APIs, PostgreSQL data modeling, Express + PostgreSQL integration, JWT authentication/RBAC, OpenAPI/Swagger documentation with Zod validation and pagination, and Laravel fundamentals.
 
 ## Day-wise Work
 
@@ -21,6 +21,8 @@ This repository contains the practical work completed from **Day 1 to Day 11**, 
 | Day 9 | PostgreSQL & data modeling — normalized schema (`users`, `projects`, `tasks`, `task_comments`), constraints, indexes, Mermaid ER diagram, and parameterized SQL queries |
 | Day 10 | Express + PostgreSQL integration — `pg` connection pool, schema migration runner, parameterized repository queries, and `pg-mem` integration tests |
 | Day 11 | Authentication & authorization — `bcryptjs` password hashing, JWT tokens, RBAC middleware (`admin`, `manager`, `intern`), auth flow diagram, and security tests |
+| Day 12 | API documentation & testing — OpenAPI 3.0 spec (`openapi.yaml`), Swagger UI (`/api-docs`), Zod request validation, paginated queries, and Supertest contract tests |
+| Day 13 | Laravel fundamentals — Laravel 11 routes, `TaskController` resource, `RequestTimingMiddleware`, `.env`/config files, migration, and custom Artisan command |
 
 ## Project — PugArch Task Hub
 
@@ -39,12 +41,14 @@ This repository contains the practical work completed from **Day 1 to Day 11**, 
 - Layered Express REST API (`router` -> `controller` -> `service`/`repository`) with centralized error handling
 - PostgreSQL relational schema, foreign keys, `CHECK` constraints, indexes, and parameterized SQL queries
 - JWT authentication with `bcryptjs` password hashing and role-based access control (`admin`, `manager`, `intern`)
+- OpenAPI 3.0 / Swagger UI documentation (`/api-docs`), Zod schema validation, and paginated/sorted queries
+- Laravel 11 resource routing, validation controller, timing middleware, migrations, and custom Artisan command (`tasks:summary`)
 
 ## Technologies & Tools
 
-- **Languages:** TypeScript, JavaScript, SQL, HTML, CSS
+- **Languages:** TypeScript, JavaScript, PHP, SQL, HTML, CSS
 - **Frontend:** React 19, Next.js 15 (App Router), Vite, Lucide Icons
-- **Backend & Database:** Node.js, Express, PostgreSQL (`pg`), `pg-mem`, `bcryptjs`, `jsonwebtoken`
+- **Backend & Database:** Node.js, Express, Laravel 11, PostgreSQL (`pg`), `pg-mem`, `bcryptjs`, `jsonwebtoken`, `zod`, Swagger UI (`swagger-ui-express`)
 - **Testing & Quality:** Vitest, Supertest, React Testing Library, `jsdom`, `oxlint`, TypeScript (`tsc`)
 - **Tools:** Git, GitHub, VS Code, Vercel
 
@@ -64,6 +68,8 @@ web-development-internship-training/
 ├── day-09/    # PostgreSQL data modeling (ER diagram, migrations & sample queries)
 ├── day-10/    # Express + PostgreSQL integration (pg pool & parameterized CRUD)
 ├── day-11/    # Authentication & RBAC (bcryptjs, JWT, role permissions & security tests)
+├── day-12/    # API documentation & testing (OpenAPI/Swagger UI, Zod validation & pagination)
+├── day-13/    # Laravel fundamentals (routes, TaskController, middleware, migration & Artisan CLI)
 ├── .gitignore
 ├── LICENSE
 ├── README.md
