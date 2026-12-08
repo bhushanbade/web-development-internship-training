@@ -1,0 +1,38 @@
+{
+  "data": [
+    {
+      "id": 12,
+      "title": "Implement Eloquent Form Requests",
+      "description": "Validate parent project_id and return paginated API resources.",
+      "status": "In Progress",
+      "priority": "High",
+      "due_date": "2026-12-10",
+      "project": {
+        "id": 1,
+        "name": "PugArch Task Hub",
+        "status": "active"
+      },
+      "assignee": {
+        "id": 1,
+        "name": "Bhushan Bade",
+        "role": "intern"
+      },
+      "created_at": "2026-12-08T10:00:00.000000Z",
+      "updated_at": "2026-12-08T10:30:00.000000Z"
+    }
+  ],
+  "links": {
+    "first": "http://127.0.0.1:8000/api/tasks?page=1",
+    "last": "http://127.0.0.1:8000/api/tasks?page=2",
+    "prev": null,
+    "next": "http://127.0.0.1:8000/api/tasks?page=2"
+  },
+  "meta": {
+    "current_page": 1,
+    "from": 1,
+    "last_page": 2,
+    "per_page": 10,
+    "to": 10,
+    "total": 12
+  }
+}
