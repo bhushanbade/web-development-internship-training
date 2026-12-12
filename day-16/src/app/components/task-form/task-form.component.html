@@ -1,0 +1,79 @@
+<form class="task-form" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+  <div class="task-form__header">
+    <h2>Create Task (Reactive Form)</h2>
+    <span class="badge-state" [class.badge-state--valid]="form.valid">
+      {{ form.valid ? 'Form Valid' : 'Validation Required' }}
+    </span>
+  </div>
+
+  @if (serverError()) {
+    <div class="alert alert--error" role="alert">
+      {{ serverError() }}
+    </div>
+  }
+
+  <div class="field">
+    <label for="title">Task Title <span class="req">*</span></label>
+    <input
+      id="title"
+      type="text"
+      formControlName="title"
+      placeholder="e.g., Integrate HttpClient with Express API"
+      [class.input-invalid]="hasError('title')"
+    />
+    @if (hasError('title')) {
+      <small class="field-error" role="alert">
+        @if (form.controls.title.hasError('required') || form.controls.title.hasError('blankText')) {
+          Title cannot be empty.
+        } @else if (form.controls.title.hasError('minTrimmedLength')) {
+          Title must be at least 5 non-space characters.
+        }
+      </small>
+    }
+  </div>
+
+  <div class="row">
+    <div class="field">
+      <label for="priority">Priority <span class="req">*</span></label>
+      <select id="priority" formControlName="priority">
+        <option value="Low">Low</option>
+        <option value="Medium">Medium</option>
+        <option value="High">High</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="assignee">Assignee <span class="req">*</span></label>
+      <input
+        id="assignee"
+        type="text"
+        formControlName="assignee"
+        [class.input-invalid]="hasError('assignee')"
+      />
+      @if (hasError('assignee')) {
+        <small class="field-error" role="alert">Assignee name must be at least 2 characters.</small>
+      }
+    </div>
+
+    <div class="field">
+      <label for="dueDate">Due Date <span class="req">*</span></label>
+      <input id="dueDate" type="date" formControlName="dueDate" />
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="description">Description</label>
+    <textarea
+      id="description"
+      rows="2"
+      formControlName="description"
+      placeholder="Optional notes..."
+    ></textarea>
+  </div>
+
+  <div class="actions">
+    <button type="submit" class="btn-submit" [disabled]="form.invalid || submitting()">
+      {{ submitting() ? 'Submitting to API...' : 'Submit Task via HttpClient' }}
+    </button>
+  </div>
+</form>
