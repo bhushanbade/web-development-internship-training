@@ -1,0 +1,82 @@
+openapi: 3.0.3
+info:
+  title: PugArch Task Hub — Day 20 Capstone API
+  version: 1.0.0
+  description: Role-based full-stack Task & Team Management API combining PostgreSQL/pg-mem persistence, JWT RBAC authentication, Zod validation, pagination, and audit logging.
+servers:
+  - url: http://localhost:4020
+paths:
+  /health:
+    get:
+      summary: Service and database health check
+      responses:
+        '200':
+          description: Healthy
+  /api/auth/register:
+    post:
+      summary: Register a new intern user
+      responses:
+        '201':
+          description: Registered with JWT
+        '409':
+          description: Duplicate email
+  /api/auth/login:
+    post:
+      summary: Sign in and obtain Bearer JWT
+      responses:
+        '200':
+          description: Authenticated user + JWT
+        '401':
+          description: Invalid credentials
+  /api/auth/me:
+    get:
+      summary: Current authenticated user profile
+      responses:
+        '200':
+          description: User profile
+        '401':
+          description: Missing or invalid JWT
+  /api/projects:
+    get:
+      summary: List projects with task counts
+      responses:
+        '200':
+          description: List of projects
+  /api/users:
+    get:
+      summary: List team directory (without password hashes)
+      responses:
+        '200':
+          description: Team member roster
+  /api/tasks:
+    get:
+      summary: List paginated tasks joined with project and assignee
+      responses:
+        '200':
+          description: Paginated tasks and status summary
+    post:
+      summary: Create a task (admin or manager only)
+      responses:
+        '201':
+          description: Created task
+        '403':
+          description: Forbidden for intern role
+  /api/tasks/{id}:
+    patch:
+      summary: Update task status or details (authenticated users)
+      responses:
+        '200':
+          description: Updated task
+    delete:
+      summary: Delete a task (admin only)
+      responses:
+        '204':
+          description: Deleted
+        '403':
+          description: Forbidden for non-admin roles
+  /api/audit-logs:
+    get:
+      summary: View recent audit trail (admin or manager only)
+      responses:
+        '200':
+          description: Recent audit records

@@ -4,7 +4,7 @@ A hands-on technical training workspace completed as part of the **PugArch Techn
 
 ## Overview
 
-This repository contains the practical work completed from **Day 1 to Day 19**, covering React fundamentals, controlled forms, asynchronous API state, TypeScript, reusable accessible UI components, Next.js App Router, server/client data fetching and caching, Node.js/Express REST APIs, PostgreSQL data modeling, Express + PostgreSQL integration, JWT authentication/RBAC, OpenAPI/Swagger documentation with Zod validation and pagination, Laravel fundamentals & Eloquent relationships, Angular fundamentals/forms/routing, full-stack integration, and production hardening & deployment notes.
+This repository contains the practical work completed across the full **20-Day Web Development Internship Training Plan (Day 1 to Day 20)**, covering React fundamentals, TypeScript, testing, Next.js App Router, Node.js/Express REST APIs, PostgreSQL data modeling, JWT authentication/RBAC, OpenAPI/Zod, Laravel, Angular, full-stack integration, production hardening, and the final full-stack capstone.
 
 ## Day-wise Work
 
@@ -29,6 +29,7 @@ This repository contains the practical work completed from **Day 1 to Day 19**, 
 | Day 17 | Angular quality & routing — `/tasks`, `/tasks/:id`, `/admin`, `/login` routes, `authGuard` UI guard, semantic ARIA landmarks & skip links, and `RouterTestingHarness` tests |
 | Day 18 | Full-stack integration — React + TypeScript client wired via CORS & `.env` to Express + Zod + PostgreSQL/`pg-mem` paginated CRUD backend with client and API tests |
 | Day 19 | Hardening, docs & deployment — startup env/secret validation, `helmet` security headers, structured JSON logging (`X-Request-Id`), rate limiting (`429`), and [DEPLOYMENT.md](day-19/DEPLOYMENT.md) |
+| Day 20 | Final Capstone — Role-Based **PugArch Task Hub** (`React + TypeScript` + `Express + JWT RBAC` + `PostgreSQL/pg-mem` + `OpenAPI` + audit logs + [CAPSTONE_REVIEW.md](day-20/CAPSTONE_REVIEW.md)) |
 
 ## Project — PugArch Task Hub
 
@@ -55,6 +56,7 @@ This repository contains the practical work completed from **Day 1 to Day 19**, 
 - Angular Router list/detail navigation (`/tasks/:id`), `authGuard`, semantic ARIA landmarks, and `RouterTestingHarness` specs
 - Full-stack React + Express + PostgreSQL/`pg-mem` CRUD integration with CORS, `.env` config, and pagination
 - Production hardening with startup env validation, `helmet` headers, structured JSON logs, and rate limiting (`429`)
+- Role-based full-stack Capstone (**Day 20**) with RBAC matrix (`admin`/`manager`/`intern`), relational joins, audit logging, and OpenAPI docs
 
 ## Technologies & Tools
 
@@ -88,6 +90,7 @@ web-development-internship-training/
 ├── day-17/    # Angular routing & quality (list/detail routes, authGuard, a11y & Router tests)
 ├── day-18/    # Full-stack integration (React frontend + Express CORS/Zod/Postgres backend)
 ├── day-19/    # Production hardening (env validation, helmet, rate limit, structured logs & deploy notes)
+├── day-20/    # Final Capstone (Role-based React+TS + Express JWT/RBAC + Postgres/pg-mem + OpenAPI)
 ├── .gitignore
 ├── LICENSE
 ├── README.md
