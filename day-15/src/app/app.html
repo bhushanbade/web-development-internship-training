@@ -1,0 +1,74 @@
+<div class="page">
+  <header class="topbar">
+    <div>
+      <span class="pill">Day 15 &middot; Angular Fundamentals</span>
+      <h1>PugArch Task Hub</h1>
+      <p>Components, templates, bindings, reusable cards, and TaskService Dependency Injection.</p>
+    </div>
+  </header>
+
+  <section class="stats-grid" aria-label="Task metrics">
+    <app-summary-stat label="Total Tasks" [value]="taskService.totalCount()" tone="primary" />
+    <app-summary-stat label="Completed" [value]="taskService.completedCount()" tone="success" />
+    <app-summary-stat label="In Progress" [value]="taskService.inProgressCount()" tone="warning" />
+    <app-summary-stat label="Pending" [value]="taskService.pendingCount()" tone="purple" />
+  </section>
+
+  <section class="toolbar" aria-label="Task controls">
+    <form class="add-form" (ngSubmit)="handleAddTask()">
+      <input
+        type="text"
+        name="newTaskTitle"
+        placeholder="Add a new Angular task (min 3 chars)..."
+        [ngModel]="newTaskTitle()"
+        (ngModelChange)="newTaskTitle.set($event)"
+      />
+      <select
+        name="newTaskPriority"
+        aria-label="Priority"
+        [ngModel]="newTaskPriority()"
+        (ngModelChange)="newTaskPriority.set($event)"
+      >
+        <option value="Low">Low</option>
+        <option value="Medium">Medium</option>
+        <option value="High">High</option>
+      </select>
+      <button type="submit" class="btn-primary" [disabled]="newTaskTitle().trim().length < 3">
+        + Add Task
+      </button>
+    </form>
+
+    <div class="filters">
+      <input
+        type="search"
+        placeholder="Search tasks, assignee, category..."
+        [ngModel]="searchQuery()"
+        (ngModelChange)="searchQuery.set($event)"
+      />
+      <select
+        aria-label="Filter by status"
+        [ngModel]="statusFilter()"
+        (ngModelChange)="statusFilter.set($event)"
+      >
+        <option value="all">All Statuses</option>
+        <option value="Pending">Pending</option>
+        <option value="In Progress">In Progress</option>
+        <option value="Completed">Completed</option>
+      </select>
+    </div>
+  </section>
+
+  <section class="task-list" aria-label="Task list">
+    @for (task of filteredTasks(); track task.id) {
+      <app-task-card
+        [task]="task"
+        (toggleStatus)="taskService.toggleStatus($event)"
+        (deleteTask)="taskService.deleteTask($event)"
+      />
+    } @empty {
+      <div class="empty-box">
+        No tasks match your current filter. Try clearing the search or adding a new task.
+      </div>
+    }
+  </section>
+</div>

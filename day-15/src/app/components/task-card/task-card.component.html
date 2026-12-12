@@ -1,0 +1,26 @@
+<article class="task-card" [class.task-card--completed]="task().status === 'Completed'">
+  <div class="task-card__main">
+    <div class="task-card__badges">
+      <span class="badge" [class]="'badge badge--' + task().priority.toLowerCase()">
+        {{ task().priority }}
+      </span>
+      <span class="badge badge--status">{{ task().status }}</span>
+      <span class="badge badge--category">{{ task().category }}</span>
+    </div>
+
+    <h3 class="task-card__title">{{ task().title }}</h3>
+
+    <p class="task-card__meta">
+      Assignee: <strong>{{ task().assignee }}</strong> &middot; Due: {{ task().dueDate }}
+    </p>
+  </div>
+
+  <div class="task-card__actions">
+    <button type="button" class="btn btn--toggle" (click)="onToggle()">
+      {{ task().status === 'Completed' ? 'Reopen' : 'Mark Done' }}
+    </button>
+    <button type="button" class="btn btn--delete" (click)="onDelete()">
+      Delete
+    </button>
+  </div>
+</article>

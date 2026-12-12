@@ -4,7 +4,7 @@ A hands-on technical training workspace completed as part of the **PugArch Techn
 
 ## Overview
 
-This repository contains the practical work completed from **Day 1 to Day 14**, covering React fundamentals, controlled forms, asynchronous API state, TypeScript, reusable accessible UI components, Next.js App Router, server/client data fetching and caching, Node.js/Express REST APIs, PostgreSQL data modeling, Express + PostgreSQL integration, JWT authentication/RBAC, OpenAPI/Swagger documentation with Zod validation and pagination, and Laravel fundamentals & Eloquent relationships.
+This repository contains the practical work completed from **Day 1 to Day 15**, covering React fundamentals, controlled forms, asynchronous API state, TypeScript, reusable accessible UI components, Next.js App Router, server/client data fetching and caching, Node.js/Express REST APIs, PostgreSQL data modeling, Express + PostgreSQL integration, JWT authentication/RBAC, OpenAPI/Swagger documentation with Zod validation and pagination, Laravel fundamentals & Eloquent relationships, and Angular fundamentals.
 
 ## Day-wise Work
 
@@ -24,6 +24,7 @@ This repository contains the practical work completed from **Day 1 to Day 14**, 
 | Day 12 | API documentation & testing — OpenAPI 3.0 spec (`openapi.yaml`), Swagger UI (`/api-docs`), Zod request validation, paginated queries, and Supertest contract tests |
 | Day 13 | Laravel fundamentals — Laravel 11 routes, `TaskController` resource, `RequestTimingMiddleware`, `.env`/config files, migration, and custom Artisan command |
 | Day 14 | Laravel Eloquent & validation — `Project`/`User`/`Task` relationships, `StoreTaskRequest`/`UpdateTaskRequest`, API Resources with pagination, factories, seeders, and feature tests |
+| Day 15 | Angular fundamentals — standalone components, property/event/two-way bindings, `TaskService` Dependency Injection with signals, `SummaryStatComponent`, and `TaskCardComponent` |
 
 ## Project — PugArch Task Hub
 
@@ -45,13 +46,14 @@ This repository contains the practical work completed from **Day 1 to Day 14**, 
 - OpenAPI 3.0 / Swagger UI documentation (`/api-docs`), Zod schema validation, and paginated/sorted queries
 - Laravel 11 resource routing, validation controller, timing middleware, migrations, and custom Artisan command (`tasks:summary`)
 - Eloquent parent–child relationships, Form Requests, paginated API Resources, factories/seeders, and PHPUnit feature tests
+- Angular 20 standalone components, template bindings, Dependency Injection (`TaskService`), and reusable UI cards
 
 ## Technologies & Tools
 
 - **Languages:** TypeScript, JavaScript, PHP, SQL, HTML, CSS
-- **Frontend:** React 19, Next.js 15 (App Router), Vite, Lucide Icons
+- **Frontend:** React 19, Next.js 15 (App Router), Angular 20, Vite, Lucide Icons
 - **Backend & Database:** Node.js, Express, Laravel 11, PostgreSQL (`pg`), `pg-mem`, `bcryptjs`, `jsonwebtoken`, `zod`, Swagger UI (`swagger-ui-express`)
-- **Testing & Quality:** Vitest, Supertest, React Testing Library, `jsdom`, `oxlint`, TypeScript (`tsc`), PHPUnit
+- **Testing & Quality:** Vitest, Supertest, React Testing Library, `jsdom`, `oxlint`, TypeScript (`tsc`), PHPUnit, Jasmine/Karma
 - **Tools:** Git, GitHub, VS Code, Vercel
 
 ## Project Structure
@@ -73,6 +75,7 @@ web-development-internship-training/
 ├── day-12/    # API documentation & testing (OpenAPI/Swagger UI, Zod validation & pagination)
 ├── day-13/    # Laravel fundamentals (routes, TaskController, middleware, migration & Artisan CLI)
 ├── day-14/    # Laravel Eloquent & validation (relationships, Form Requests, factories & feature tests)
+├── day-15/    # Angular fundamentals (standalone components, bindings & TaskService DI)
 ├── .gitignore
 ├── LICENSE
 ├── README.md
