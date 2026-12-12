@@ -4,7 +4,7 @@ A hands-on technical training workspace completed as part of the **PugArch Techn
 
 ## Overview
 
-This repository contains the practical work completed from **Day 1 to Day 18**, covering React fundamentals, controlled forms, asynchronous API state, TypeScript, reusable accessible UI components, Next.js App Router, server/client data fetching and caching, Node.js/Express REST APIs, PostgreSQL data modeling, Express + PostgreSQL integration, JWT authentication/RBAC, OpenAPI/Swagger documentation with Zod validation and pagination, Laravel fundamentals & Eloquent relationships, Angular fundamentals/forms/routing, and full-stack integration.
+This repository contains the practical work completed from **Day 1 to Day 19**, covering React fundamentals, controlled forms, asynchronous API state, TypeScript, reusable accessible UI components, Next.js App Router, server/client data fetching and caching, Node.js/Express REST APIs, PostgreSQL data modeling, Express + PostgreSQL integration, JWT authentication/RBAC, OpenAPI/Swagger documentation with Zod validation and pagination, Laravel fundamentals & Eloquent relationships, Angular fundamentals/forms/routing, full-stack integration, and production hardening & deployment notes.
 
 ## Day-wise Work
 
@@ -28,6 +28,7 @@ This repository contains the practical work completed from **Day 1 to Day 18**, 
 | Day 16 | Angular forms & HTTP — Reactive Forms with custom validators, typed `HttpClient` service, RxJS `map`/`catchError`/`finalize`, `HttpInterceptorFn`, and `HttpTestingController` specs |
 | Day 17 | Angular quality & routing — `/tasks`, `/tasks/:id`, `/admin`, `/login` routes, `authGuard` UI guard, semantic ARIA landmarks & skip links, and `RouterTestingHarness` tests |
 | Day 18 | Full-stack integration — React + TypeScript client wired via CORS & `.env` to Express + Zod + PostgreSQL/`pg-mem` paginated CRUD backend with client and API tests |
+| Day 19 | Hardening, docs & deployment — startup env/secret validation, `helmet` security headers, structured JSON logging (`X-Request-Id`), rate limiting (`429`), and [DEPLOYMENT.md](day-19/DEPLOYMENT.md) |
 
 ## Project — PugArch Task Hub
 
@@ -53,6 +54,7 @@ This repository contains the practical work completed from **Day 1 to Day 18**, 
 - Angular Reactive Forms with custom validators, `HttpClient`, RxJS Observable error handling, and `HttpTestingController` specs
 - Angular Router list/detail navigation (`/tasks/:id`), `authGuard`, semantic ARIA landmarks, and `RouterTestingHarness` specs
 - Full-stack React + Express + PostgreSQL/`pg-mem` CRUD integration with CORS, `.env` config, and pagination
+- Production hardening with startup env validation, `helmet` headers, structured JSON logs, and rate limiting (`429`)
 
 ## Technologies & Tools
 
@@ -85,6 +87,7 @@ web-development-internship-training/
 ├── day-16/    # Angular forms & HTTP (Reactive Forms, HttpClient, RxJS & HTTP testing specs)
 ├── day-17/    # Angular routing & quality (list/detail routes, authGuard, a11y & Router tests)
 ├── day-18/    # Full-stack integration (React frontend + Express CORS/Zod/Postgres backend)
+├── day-19/    # Production hardening (env validation, helmet, rate limit, structured logs & deploy notes)
 ├── .gitignore
 ├── LICENSE
 ├── README.md
