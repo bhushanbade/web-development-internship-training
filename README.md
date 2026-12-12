@@ -4,7 +4,7 @@ A hands-on technical training workspace completed as part of the **PugArch Techn
 
 ## Overview
 
-This repository contains the practical work completed from **Day 1 to Day 17**, covering React fundamentals, controlled forms, asynchronous API state, TypeScript, reusable accessible UI components, Next.js App Router, server/client data fetching and caching, Node.js/Express REST APIs, PostgreSQL data modeling, Express + PostgreSQL integration, JWT authentication/RBAC, OpenAPI/Swagger documentation with Zod validation and pagination, Laravel fundamentals & Eloquent relationships, and Angular fundamentals, Reactive Forms, HttpClient, routing, guards, and accessibility.
+This repository contains the practical work completed from **Day 1 to Day 18**, covering React fundamentals, controlled forms, asynchronous API state, TypeScript, reusable accessible UI components, Next.js App Router, server/client data fetching and caching, Node.js/Express REST APIs, PostgreSQL data modeling, Express + PostgreSQL integration, JWT authentication/RBAC, OpenAPI/Swagger documentation with Zod validation and pagination, Laravel fundamentals & Eloquent relationships, Angular fundamentals/forms/routing, and full-stack integration.
 
 ## Day-wise Work
 
@@ -27,6 +27,7 @@ This repository contains the practical work completed from **Day 1 to Day 17**, 
 | Day 15 | Angular fundamentals — standalone components, property/event/two-way bindings, `TaskService` Dependency Injection with signals, `SummaryStatComponent`, and `TaskCardComponent` |
 | Day 16 | Angular forms & HTTP — Reactive Forms with custom validators, typed `HttpClient` service, RxJS `map`/`catchError`/`finalize`, `HttpInterceptorFn`, and `HttpTestingController` specs |
 | Day 17 | Angular quality & routing — `/tasks`, `/tasks/:id`, `/admin`, `/login` routes, `authGuard` UI guard, semantic ARIA landmarks & skip links, and `RouterTestingHarness` tests |
+| Day 18 | Full-stack integration — React + TypeScript client wired via CORS & `.env` to Express + Zod + PostgreSQL/`pg-mem` paginated CRUD backend with client and API tests |
 
 ## Project — PugArch Task Hub
 
@@ -51,6 +52,7 @@ This repository contains the practical work completed from **Day 1 to Day 17**, 
 - Angular 20 standalone components, template bindings, Dependency Injection (`TaskService`), and reusable UI cards
 - Angular Reactive Forms with custom validators, `HttpClient`, RxJS Observable error handling, and `HttpTestingController` specs
 - Angular Router list/detail navigation (`/tasks/:id`), `authGuard`, semantic ARIA landmarks, and `RouterTestingHarness` specs
+- Full-stack React + Express + PostgreSQL/`pg-mem` CRUD integration with CORS, `.env` config, and pagination
 
 ## Technologies & Tools
 
@@ -82,6 +84,7 @@ web-development-internship-training/
 ├── day-15/    # Angular fundamentals (standalone components, bindings & TaskService DI)
 ├── day-16/    # Angular forms & HTTP (Reactive Forms, HttpClient, RxJS & HTTP testing specs)
 ├── day-17/    # Angular routing & quality (list/detail routes, authGuard, a11y & Router tests)
+├── day-18/    # Full-stack integration (React frontend + Express CORS/Zod/Postgres backend)
 ├── .gitignore
 ├── LICENSE
 ├── README.md
