@@ -1,0 +1,41 @@
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<div class="shell">
+  <header class="topbar">
+    <div class="brand">
+      <span class="pill">Day 17 &middot; Angular Router, Guards &amp; A11y</span>
+      <h1>PugArch Task Hub</h1>
+    </div>
+
+    <nav class="nav" aria-label="Primary Navigation">
+      <a
+        routerLink="/tasks"
+        routerLinkActive="nav-link--active"
+        ariaCurrentWhenActive="page"
+        class="nav-link"
+      >
+        Tasks
+      </a>
+      <a
+        routerLink="/admin"
+        routerLinkActive="nav-link--active"
+        ariaCurrentWhenActive="page"
+        class="nav-link"
+      >
+        Admin (Guarded)
+      </a>
+      <a
+        routerLink="/login"
+        routerLinkActive="nav-link--active"
+        ariaCurrentWhenActive="page"
+        class="nav-link"
+      >
+        {{ authState.isSignedIn() ? 'Session: Signed In' : 'Sign In' }}
+      </a>
+    </nav>
+  </header>
+
+  <main id="main-content" class="content" tabindex="-1">
+    <router-outlet />
+  </main>
+</div>
